@@ -1,0 +1,8 @@
+pandas
+numpy
+pycountry
+pycountry-convert
+matplotlib
+scikit-learn
+seaborn
+tensorly

@@ -1,0 +1,146 @@
+We are starting the database pipeline...
+We are loading /Users/nikitasvaltadoros/Downloads/Introduction to Big Data - Final Project-2/files_and_code/cleaned_data/nuclear_production_cleaned.csv...
+We are loading /Users/nikitasvaltadoros/Downloads/Introduction to Big Data - Final Project-2/files_and_code/cleaned_data/renewable_production_cleaned.csv...
+We are loading /Users/nikitasvaltadoros/Downloads/Introduction to Big Data - Final Project-2/files_and_code/cleaned_data/renewable_consumption_cleaned.csv...
+We are loading /Users/nikitasvaltadoros/Downloads/Introduction to Big Data - Final Project-2/files_and_code/cleaned_data/gdp_cleaned.csv...
+We are loading /Users/nikitasvaltadoros/Downloads/Introduction to Big Data - Final Project-2/files_and_code/cleaned_data/inflation_cleaned.csv...
+We are loading /Users/nikitasvaltadoros/Downloads/Introduction to Big Data - Final Project-2/files_and_code/cleaned_data/exports_cleaned.csv...
+
+=== WE ARE CREATING THE DATABASE (world_bank2.db) ===
+We successfully created the table structure.
+
+=== POPULATING DATABASE ===
+We have inserted all data into the database.
+
+=== RUNNING THE REQUIRED SQL QUERIES ===
+
+[Query i] Our team calculated Averages per Region:
+           region  indicator_id     avg_value
+0          Africa       Exports  3.180961e+01
+1          Africa           GDP  4.946036e+10
+2          Africa     Inflation  1.224910e+01
+3          Africa  Nuclear_Prod  1.149755e-01
+4          Africa    Renew_Cons  5.683980e+01
+5          Africa    Renew_Prod  4.623610e+00
+6            Asia       Exports  4.654218e+01
+7            Asia           GDP  7.082886e+11
+8            Asia     Inflation  6.640268e+00
+9            Asia  Nuclear_Prod  2.006093e+00
+10           Asia    Renew_Cons  1.710229e+01
+11           Asia    Renew_Prod  3.985649e+00
+12         Europe       Exports  6.315141e+01
+13         Europe           GDP  5.094482e+11
+14         Europe     Inflation  3.579409e+00
+15         Europe  Nuclear_Prod  1.599254e+01
+16         Europe    Renew_Cons  2.380417e+01
+17         Europe    Renew_Prod  1.653457e+01
+18  North America       Exports  3.892661e+01
+19  North America           GDP  8.794344e+11
+20  North America     Inflation  3.300318e+00
+21  North America  Nuclear_Prod  1.454397e+00
+22  North America    Renew_Cons  1.548506e+01
+23  North America    Renew_Prod  1.049737e+01
+24        Oceania       Exports  3.091180e+01
+25        Oceania           GDP  9.856391e+10
+26        Oceania     Inflation  2.994453e+00
+27        Oceania  Nuclear_Prod  0.000000e+00
+28        Oceania    Renew_Cons  1.695933e+01
+29        Oceania    Renew_Prod  9.127713e+00
+30  South America       Exports  2.426067e+01
+31  South America           GDP  3.231716e+11
+32  South America     Inflation  1.551911e+01
+33  South America  Nuclear_Prod  8.363066e-01
+34  South America    Renew_Cons  2.848000e+01
+35  South America    Renew_Prod  8.268836e+00
+36        Unknown       Exports  2.349783e+01
+37        Unknown           GDP  1.785811e+09
+38        Unknown     Inflation  2.129415e+00
+39        Unknown  Nuclear_Prod  0.000000e+00
+40        Unknown    Renew_Cons  6.450000e+00
+41        Unknown    Renew_Prod  7.202389e-02
+
+[Query ii] 10-Year Rolling Avg (Example: USA):
+We fetched the data via SQL and calculated the rolling mean in Pandas:
+                 indicator_id  year              value   rolling_10y
+indicator_id                                                        
+Exports      43       Exports  2015   12.4111486301271  1.241115e+01
+             44       Exports  2016   11.8881592273253  1.214965e+01
+             45       Exports  2017    12.177481026766  1.215893e+01
+             46       Exports  2018   12.2871107596266  1.219097e+01
+             47       Exports  2019   11.7891974097286  1.211062e+01
+             48       Exports  2020   10.0736556273372  1.177113e+01
+             49       Exports  2021   10.7909781995156  1.163110e+01
+             50       Exports  2022   11.6022279170372  1.162749e+01
+             51       Exports  2023   11.0115112856601  1.155905e+01
+             52       Exports  2024   10.8968750610333  1.149283e+01
+GDP          23           GDP  2015   18295019000000.0  1.829502e+13
+             24           GDP  2016   18804913000000.0  1.854997e+13
+             25           GDP  2017   19612102000000.0  1.890401e+13
+             26           GDP  2018   20656516000000.0  1.934214e+13
+             27           GDP  2019   21539982000000.0  1.978171e+13
+             28           GDP  2020   21354105000000.0  2.004377e+13
+             29           GDP  2021   23681171000000.0  2.056340e+13
+             30           GDP  2022   26006893000000.0  2.124384e+13
+             31           GDP  2023   27720709000000.0  2.196349e+13
+             32           GDP  2024   29184890000000.0  2.268563e+13
+Inflation    33     Inflation  2015  0.118627135552451  1.186271e-01
+             34     Inflation  2016   1.26158320570536  6.901052e-01
+             35     Inflation  2017   2.13011000365961  1.170107e+00
+             36     Inflation  2018   2.44258329692817  1.488226e+00
+             37     Inflation  2019   1.81221007526021  1.553023e+00
+             38     Inflation  2020   1.23358439630629  1.499783e+00
+             39     Inflation  2021   4.69785886363742  1.956651e+00
+             40     Inflation  2022   8.00279982052121  2.712420e+00
+             41     Inflation  2023   4.11633838374488  2.868411e+00
+             42     Inflation  2024   2.94952520485207  2.876522e+00
+Nuclear_Prod 0   Nuclear_Prod  2015   19.2322775232508  1.923228e+01
+             1   Nuclear_Prod  2016   19.4333784200879  1.933283e+01
+             2   Nuclear_Prod  2017   19.5701642486471  1.941194e+01
+             3   Nuclear_Prod  2018   18.8831715310593  1.927975e+01
+             4   Nuclear_Prod  2019   19.2025520520247  1.926431e+01
+             5   Nuclear_Prod  2020   19.3225514390348  1.927402e+01
+             6   Nuclear_Prod  2021   18.5511109851335  1.917074e+01
+             7   Nuclear_Prod  2022   17.8776909921501  1.900911e+01
+             8   Nuclear_Prod  2023   18.1486338468905  1.891350e+01
+Renew_Cons   16    Renew_Cons  2015                8.9  8.900000e+00
+             17    Renew_Cons  2016                9.3  9.100000e+00
+             18    Renew_Cons  2017                9.7  9.300000e+00
+             19    Renew_Cons  2018                9.9  9.450000e+00
+             20    Renew_Cons  2019               10.2  9.600000e+00
+             21    Renew_Cons  2020               11.0  9.833333e+00
+             22    Renew_Cons  2021               10.9  9.985714e+00
+Renew_Prod   9     Renew_Prod  2015   7.35254388360494  7.352544e+00
+             10    Renew_Prod  2016   8.50075843849591  7.926651e+00
+             11    Renew_Prod  2017     9.700691811457  8.517998e+00
+             12    Renew_Prod  2018   10.0478956277699  8.900472e+00
+             13    Renew_Prod  2019   10.8666213545367  9.293702e+00
+             14    Renew_Prod  2020   12.6817482828225  9.858377e+00
+             15    Renew_Prod  2021   14.0077934914494  1.045115e+01
+
+[Query iii] We identified the Top 10 European Countries in Renewable Production:
+     country_name      score
+0         Denmark  71.805650
+1       Lithuania  42.999162
+2         Germany  32.361017
+3        Portugal  31.640282
+4  United Kingdom  31.270014
+5         Ireland  30.218194
+6         Iceland  29.024080
+7           Spain  27.797611
+8      Luxembourg  27.614537
+9         Finland  25.882811
+
+[Query iii] We identified the Bottom 10 European Countries in Renewable Production:
+             country_name     score
+0               Gibraltar  0.000000
+1                 Albania  0.233691
+2      Russian Federation  0.267099
+3    Moldova, Republic of  0.966590
+4  Bosnia and Herzegovina  1.043772
+5                 Belarus  1.395218
+6                  Serbia  1.589668
+7                 Ukraine  3.468289
+8         North Macedonia  3.620542
+9                Slovenia  3.667894
+
+Part 2 (Database) Complete.
