@@ -15,7 +15,7 @@ The [European trend charts](docs/examples/europe-trends.png) show annual means w
 Use Python 3.12. The input snapshot is included, so the analysis can run offline once the dependencies are installed.
 
 ```bash
-git clone https://github.com/Nebuchedeser/Introduction-to-Big-Data---Final-Project.git world-indicators-analysis
+git clone https://github.com/Nebuchedeser/world-indicators-analysis.git
 cd world-indicators-analysis
 python3.12 -m venv .venv
 source .venv/bin/activate
